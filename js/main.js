@@ -19,7 +19,7 @@
     var t = root.getAttribute("data-theme");
     return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
-  function label() { btn.textContent = isDark() ? "Light mode" : "Dark mode"; btn.setAttribute("aria-pressed", isDark()); }
+  function label() { var d = isDark(); btn.dataset.mode = d ? "dark" : "light"; btn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); }
   if (btn) {
     label();
     btn.addEventListener("click", function () {
