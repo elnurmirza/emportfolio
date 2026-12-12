@@ -68,3 +68,25 @@
   }, { passive: true });
   update();
 })();
+
+// Timeline animation: fill the line and reveal items as they scroll into view.
+(function () {
+  var lists = document.querySelectorAll(".timeline");
+  if (!lists.length) return;
+  document.documentElement.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function run() {
+    var mark = window.innerHeight * 0.7;
+    lists.forEach(function (tl) {
+      var r = tl.getBoundingClientRect();
+      var fill = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+      tl.style.setProperty("--fill", (reduce ? 1 : fill) * 100 + "%");
+      tl.querySelectorAll("li").forEach(function (li) {
+        if (reduce || li.getBoundingClientRect().top < mark) li.classList.add("in");
+      });
+    });
+  }
+  window.addEventListener("scroll", run, { passive: true });
+  window.addEventListener("resize", run);
+  run();
+})();

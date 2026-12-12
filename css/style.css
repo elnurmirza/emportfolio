@@ -60,3 +60,15 @@ footer{background:var(--card);border-top:2px solid var(--ink);padding:44px 0 20p
 .foot a:hover{color:var(--accent)}
 .copy{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 @media(max-width:700px){.foot{grid-template-columns:1fr;gap:24px}}
+
+/* Animated timelines: the line fills with scroll and each dot lights up when reached */
+.timeline{position:relative}
+.timeline::after{content:"";position:absolute;left:-3px;top:0;width:3px;height:var(--fill,100%);background:var(--accent)}
+.timeline li::before{transition:background .3s}
+.js .timeline::after{height:var(--fill,0%)}
+.js .timeline li{opacity:.3;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.js .timeline li::before{background:var(--line)}
+.js .timeline li.in{opacity:1;transform:none}
+.js .timeline li.in::before{background:var(--accent);animation:ping .8s ease-out 1}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.js .timeline li{opacity:1;transform:none}.js .timeline::after{height:100%}.js .timeline li::before{background:var(--accent);animation:none}}
