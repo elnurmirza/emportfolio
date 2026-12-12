@@ -105,3 +105,25 @@ footer{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter
 @keyframes load{to{width:78%}}
 @media(prefers-reduced-motion:reduce){.bar span{animation:none}.project{transition:none}}
 @media(max-width:560px){nav ul{border-radius:18px}}
+
+/* Motion: idle sway, load sequence, cursor effects, tilt */
+.bg span{animation:sway 9s ease-in-out infinite alternate}
+.bg span:nth-child(3n){animation-duration:12s;animation-delay:-3s}
+.bg span:nth-child(3n+1){animation-duration:7s;animation-delay:-5s}
+@keyframes sway{from{rotate:-9deg}to{rotate:9deg}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.hero img{animation:float 6s ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -6px}to{translate:0 8px}}
+.glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--glow1),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.glow.on{opacity:1}
+.trail{position:fixed;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:20;opacity:.75;animation:trail .8s ease-out forwards}
+@keyframes trail{to{opacity:0;transform:translateY(20px) scale(.2)}}
+.ring{position:fixed;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:20;animation:ring .7s ease-out forwards}
+@keyframes ring{to{opacity:0;transform:scale(5)}}
+.project,.hero img{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0))}
+.project:hover{--ty:-5px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+.project{transition:transform .15s ease-out}
+.js .timeline li.in:hover{transform:translateX(8px)}
+nav a,.foot a{transition:background .2s,color .2s}
+@media(prefers-reduced-motion:reduce){.bg span,.hero img,.rise{animation:none}.glow,.trail,.ring{display:none}}

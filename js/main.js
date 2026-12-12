@@ -90,3 +90,75 @@
   window.addEventListener("resize", run);
   run();
 })();
+
+// Motion: page-load sequence, cursor glow, trail, click ring, background parallax and card tilt.
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  // Load sequence for the first section
+  var first = document.querySelector("main section");
+  if (first) first.querySelectorAll("h1, .lead, p, .btn, .hero img").forEach(function (el, i) {
+    el.classList.add("rise");
+    el.style.animationDelay = i * 90 + "ms";
+  });
+
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  var glow = document.createElement("div");
+  glow.className = "glow";
+  document.body.appendChild(glow);
+  var spans = Array.prototype.slice.call(document.querySelectorAll(".bg span"));
+  var mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, running = false, lastTrail = 0;
+
+  function loop() {
+    cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12;
+    glow.style.transform = "translate(" + cx + "px," + cy + "px)";
+    var nx = cx / innerWidth - 0.5, ny = cy / innerHeight - 0.5;
+    spans.forEach(function (el) {
+      var d = 30 + parseFloat(el.dataset.speed) * 140;
+      el.style.translate = (-nx * d) + "px " + (-ny * d) + "px";
+    });
+    if (Math.abs(mx - cx) > 0.5 || Math.abs(my - cy) > 0.5) requestAnimationFrame(loop);
+    else running = false;
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    mx = e.clientX; my = e.clientY;
+    glow.classList.add("on");
+    if (!running) { running = true; requestAnimationFrame(loop); }
+    var now = performance.now();
+    if (now - lastTrail > 40) {
+      lastTrail = now;
+      var d = document.createElement("div");
+      d.className = "trail";
+      d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px";
+      var s = 5 + Math.random() * 7;
+      d.style.width = d.style.height = s + "px";
+      d.addEventListener("animationend", function () { d.remove(); });
+      document.body.appendChild(d);
+    }
+  });
+  document.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
+  window.addEventListener("pointerdown", function (e) {
+    var r = document.createElement("div");
+    r.className = "ring";
+    r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+    r.addEventListener("animationend", function () { r.remove(); });
+    document.body.appendChild(r);
+  });
+
+  // 3D tilt on project cards and the profile photo
+  document.querySelectorAll(".project, .hero img").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var b = el.getBoundingClientRect();
+      var px = (e.clientX - b.left) / b.width - 0.5, py = (e.clientY - b.top) / b.height - 0.5;
+      el.style.setProperty("--ry", px * 12 + "deg");
+      el.style.setProperty("--rx", -py * 12 + "deg");
+    });
+    el.addEventListener("pointerleave", function () {
+      el.style.setProperty("--ry", "0deg");
+      el.style.setProperty("--rx", "0deg");
+    });
+  });
+})();
