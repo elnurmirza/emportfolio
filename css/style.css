@@ -127,3 +127,20 @@ footer{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter
 .js .timeline li.in:hover{transform:translateX(8px)}
 nav a,.foot a{transition:background .2s,color .2s}
 @media(prefers-reduced-motion:reduce){.bg span,.hero img,.rise{animation:none}.glow,.trail,.ring{display:none}}
+
+/* Projects: one per row, media left and text right */
+.projects{grid-template-columns:1fr;gap:28px}
+.project{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);transform:none}
+.project:hover{transform:translateY(-3px)}
+.project .media{padding:0;aspect-ratio:16/9;background:#000}
+.project .media>img{height:100%;border-bottom:0;border-right:1px solid var(--line)}
+.project .info{padding:24px 28px;align-self:center}
+.project .info p+p{margin-top:12px}
+.team{font-size:.95rem}
+.yt{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.project .yt img{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#e62117;border-radius:14px;transition:transform .2s}
+.play::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.yt:hover .play{transform:scale(1.12)}
+.media iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.project{grid-template-columns:1fr}.project .media>img{border-right:0;border-bottom:1px solid var(--line)}}

@@ -149,7 +149,7 @@
   });
 
   // 3D tilt on project cards and the profile photo
-  document.querySelectorAll(".project, .hero img").forEach(function (el) {
+  document.querySelectorAll(".hero img").forEach(function (el) {
     el.addEventListener("pointermove", function (e) {
       var b = el.getBoundingClientRect();
       var px = (e.clientX - b.left) / b.width - 0.5, py = (e.clientY - b.top) / b.height - 0.5;
@@ -159,6 +159,20 @@
     el.addEventListener("pointerleave", function () {
       el.style.setProperty("--ry", "0deg");
       el.style.setProperty("--rx", "0deg");
+    });
+  });
+})();
+
+// YouTube preview: show the thumbnail, load the player only after a click.
+(function () {
+  document.querySelectorAll(".yt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + btn.dataset.id + "?autoplay=1&rel=0";
+      f.title = "Project video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
     });
   });
 })();
