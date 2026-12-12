@@ -1,8 +1,10 @@
-:root{--paper:#f5f8fc;--grid:#dbe5f1;--ink:#12284c;--muted:#4b5d78;--accent:#0f8b8d;--card:#fff;--line:#c3d2e5}
-@media (prefers-color-scheme:dark){:root{--paper:#0e1a2e;--grid:#182a45;--ink:#e8eef8;--muted:#9fb0c8;--accent:#4fd1c5;--card:#14233b;--line:#2a3e5f}}
+/* Light is the default; dark applies when chosen (data-theme) or when the OS prefers it and no choice was made */
+:root{--paper:#f5f8fc;--grid:#dbe5f1;--ink:#12284c;--muted:#4b5d78;--accent:#0f8b8d;--card:#fff;--line:#c3d2e5;--glow1:rgba(15,139,141,.16);--glow2:rgba(18,40,76,.10);--sym:rgba(18,40,76,.16)}
+:root[data-theme="dark"]{--paper:#0e1a2e;--grid:#182a45;--ink:#e8eef8;--muted:#9fb0c8;--accent:#4fd1c5;--card:#14233b;--line:#2a3e5f;--glow1:rgba(79,209,197,.14);--glow2:rgba(120,140,255,.12);--sym:rgba(232,238,248,.16);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1a2e;--grid:#182a45;--ink:#e8eef8;--muted:#9fb0c8;--accent:#4fd1c5;--card:#14233b;--line:#2a3e5f;--glow1:rgba(79,209,197,.14);--glow2:rgba(120,140,255,.12);--sym:rgba(232,238,248,.16);color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px;width:100%}
@@ -34,10 +36,27 @@ p{max-width:68ch}
 .project div{padding:16px 18px}
 .project h3{margin:0 0 6px}
 .project p{margin:0;color:var(--muted)}
-footer{border-top:2px solid var(--ink);background:var(--paper);padding:18px 0}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.95rem}
-.icons{display:flex;gap:14px}
-.icons a{display:inline-flex;color:var(--ink)}
-.icons svg{width:26px;height:26px;fill:currentColor}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:240px;order:-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 85% 8%,var(--glow1),transparent 70%),radial-gradient(ellipse 55% 50% at 5% 70%,var(--glow2),transparent 70%)}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg span{position:absolute;font-family:"Times New Roman",Georgia,serif;color:var(--sym);will-change:transform;user-select:none}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.progress{position:absolute;left:0;bottom:-2px;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.tools{display:flex;gap:10px;align-items:center}
+.theme{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:5px 12px}
+.theme:hover{box-shadow:3px 3px 0 var(--accent)}
+main section+section{margin-top:72px}
+.band{background:var(--card);border-block:2px solid var(--ink);padding:40px 0;margin:72px 0}
+footer{background:var(--card);border-top:2px solid var(--ink);padding:44px 0 20px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.foot h2{font-size:1.05rem;margin:0 0 12px;padding:0;border:0}
+.foot p{margin:0;color:var(--muted);font-size:.95rem}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin:0 0 8px}
+.foot a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+.foot a:hover{color:var(--accent)}
+.copy{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:700px){.foot{grid-template-columns:1fr;gap:24px}}
